@@ -1,0 +1,222 @@
+/* 手机端沉浸式与朋友圈打卡视觉样式 */
+.mobile-mode {
+  background: radial-gradient(circle at 50% 15%, #1f1833 0%, #100d1c 45%, #08070d 100%);
+  overflow-y: auto;
+  padding: 16px 14px 40px;
+  justify-content: flex-start;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.mobile-card {
+  width: 100%;
+  max-width: 440px;
+  background: rgba(22, 19, 32, 0.78);
+  backdrop-filter: blur(30px) saturate(190%);
+  -webkit-backdrop-filter: blur(30px) saturate(190%);
+  border-radius: 28px;
+  padding: 24px 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65), 0 0 40px rgba(142, 68, 255, 0.15);
+  border: 1px solid rgba(245, 200, 98, 0.28);
+}
+
+.mobile-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.header-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg, rgba(245, 200, 98, 0.15), rgba(142, 68, 255, 0.15));
+  border: 1px solid rgba(245, 200, 98, 0.35);
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--gold-primary);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.mobile-header h2 {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  background: linear-gradient(135deg, #ffffff 0%, #ffeaa7 60%, #f5c862 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 6px;
+}
+
+.mobile-subtitle {
+  font-size: 12px;
+  color: var(--text-sub);
+  margin-bottom: 8px;
+}
+
+.channel-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: #55efc4;
+  background: rgba(85, 239, 196, 0.08);
+  padding: 3px 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(85, 239, 196, 0.2);
+}
+
+.form-group {
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #d1cde0;
+  display: flex;
+  justify-content: space-between;
+}
+
+.form-group input,
+.form-group textarea {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #fff;
+  padding: 13px 15px;
+  border-radius: 14px;
+  font-size: 15px;
+  outline: none;
+  transition: all 0.25s ease;
+  width: 100%;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: rgba(245, 200, 98, 0.6);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 16px var(--champagne-glow);
+}
+
+.color-palette {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.color-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2.5px solid transparent;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.color-btn.active {
+  border-color: #ffffff;
+  transform: scale(1.22);
+  box-shadow: 0 0 18px var(--gold-primary);
+}
+
+.btn-large {
+  width: 100%;
+  padding: 15px;
+  font-size: 16px;
+  margin-top: 10px;
+  letter-spacing: 0.02em;
+}
+
+.quick-tags {
+  margin-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 16px;
+}
+
+.tag-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-sub);
+}
+
+.tags-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.tag-item {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #e5e3ec;
+  padding: 7px 14px;
+  border-radius: 18px;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tag-item:hover, .tag-item:active {
+  background: rgba(245, 200, 98, 0.15);
+  border-color: rgba(245, 200, 98, 0.45);
+  color: var(--gold-primary);
+  transform: scale(0.97);
+}
+
+/* 微信朋友圈 / 社群荣誉打卡卡片 */
+.share-honor-card {
+  margin-top: 24px;
+  background: linear-gradient(145deg, rgba(35, 28, 52, 0.6), rgba(18, 14, 28, 0.8));
+  border: 1px dashed rgba(245, 200, 98, 0.35);
+  border-radius: 20px;
+  padding: 18px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.honor-badge-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gold-primary);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.honor-desc {
+  font-size: 12px;
+  color: var(--text-sub);
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+.btn-share {
+  background: rgba(245, 200, 98, 0.12);
+  border: 1px solid rgba(245, 200, 98, 0.4);
+  color: #ffeaa7;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-share:hover {
+  background: rgba(245, 200, 98, 0.22);
+  border-color: var(--gold-primary);
+}

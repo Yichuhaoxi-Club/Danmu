@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>壹出好戏剧团 · 荣耀盛典互动弹幕墙</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./mobile.css">
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mqtt/dist/mqtt.min.js"></script>
+</head>
+<body>
+  <!-- 1. 大屏幕端展示模式 -->
+  <div id="screen-view" class="view-container">
+    <header class="top-nav">
+      <div class="brand">
+        <div class="brand-icon-wrap">
+          <img src="./新%20logo.PNG" alt="Logo" class="brand-logo-img" onerror="this.onerror=null; this.src='./new_logo.png';">
+        </div>
+        <div class="brand-titles">
+          <span class="brand-title">壹出好戏剧团</span>
+        </div>
+      </div>
+      <div class="stats">
+        <span id="conn-count" class="badge badge-live">
+          <span class="pulse-dot"></span>
+          <span>剧团通道就绪</span>
+        </span>
+        <span id="danmu-count" class="badge">💬 0 条精彩发声</span>
+        <button id="toggle-qr-btn" class="btn-sm">二维码开关</button>
+      </div>
+    </header>
+
+    <!-- 弹幕主舞台 -->
+    <main id="danmu-stage" class="danmu-stage">
+      <div class="ambient-particles" id="ambient-particles"></div>
+
+      <!-- 居中高光二维码卡片 -->
+      <section id="qr-card" class="qr-card">
+        <div class="idle-encourage-banner" id="idle-banner">
+          <span class="bounce-icon">✨</span>
+          <span>扫码发射弹幕 · 留下你的高光时刻</span>
+          <span class="bounce-icon">🌟</span>
+        </div>
+        <div class="qr-header">
+          <span class="qr-title">📱 手机扫码实时上墙</span>
+        </div>
+        <div id="qrcode" class="qrcode-wrapper"></div>
+        <div class="qr-footer">
+          <span id="room-tip">舞台直连 · 壹出好戏剧团</span>
+          <span class="scan-tip-sub">🟢 免安装 App · 手机扫码即刻互动</span>
+        </div>
+      </section>
+    </main>
+
+    <!-- 底部舞台直接控制条 -->
+    <footer class="bottom-bar">
+      <div class="input-group">
+        <input type="text" id="screen-input-name" placeholder="昵称 / 部门" class="name-input" value="壹出好戏剧团" maxlength="15">
+        <input type="text" id="screen-input-text" placeholder="输入盛典祝福与夸赞，回车或发射..." class="msg-input" maxlength="100">
+        <select id="screen-color" class="color-select">
+          <option value="#FFFFFF">纯净白</option>
+          <option value="#FFEAA7" selected>香槟金</option>
+          <option value="#FF7675">樱花粉</option>
+          <option value="#55EFC4">极光绿</option>
+          <option value="#74B9FF">深空蓝</option>
+          <option value="#A29BFE">星芒紫</option>
+        </select>
+        <button id="screen-send-btn" class="btn-primary">发射上墙 🚀</button>
+      </div>
+      <div class="quick-actions">
+        <span style="font-size: 12px; color: var(--text-sub); line-height: 28px;">盛典精选：</span>
+        <button class="quick-btn" data-text="前程似锦，一路繁花！🌸">前程似锦，一路繁花！🌸</button>
+        <button class="quick-btn" data-text="太优秀了！为壹出好戏剧团点赞👍">太优秀了！为壹出好戏剧团点赞👍</button>
+        <button class="quick-btn" data-text="星光璀璨，未来可期！✨">星光璀璨，未来可期！✨</button>
+        <button class="quick-btn" data-text="超级棒！为所有伙伴的全力以赴喝彩🎉">超级棒！为所有伙伴喝彩🎉</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- 2. 手机端扫码发送模式 -->
+  <div id="mobile-view" class="view-container mobile-mode" style="display: none;">
+    <div class="mobile-card">
+      <div class="mobile-header">
+        <div class="header-tag">✨ GALA INTERACTION</div>
+        <h2>壹出好戏剧团</h2>
+        <p class="mobile-subtitle">荣耀盛典 · 舞台大屏互动上墙</p>
+        <div class="channel-status">
+          <span class="pulse-dot"></span>
+          <span id="mobile-status">正在直连舞台通道...</span>
+        </div>
+      </div>
+
+      <div class="mobile-form">
+        <div class="form-group">
+          <label for="mobile-name">
+            <span>你的尊称 / 部门</span>
+            <span style="font-weight: normal; color: var(--text-muted); font-size: 11px;">选填</span>
+          </label>
+          <input type="text" id="mobile-name" placeholder="特邀剧评官" maxlength="15">
+        </div>
+
+        <div class="form-group">
+          <label for="mobile-msg">
+            <span>发射弹幕内容</span>
+            <span class="char-count"><span id="char-num">0</span>/100</span>
+          </label>
+          <textarea id="mobile-msg" rows="3" placeholder="写下一句祝福，为舞台上的伙伴点赞喝彩..." maxlength="100"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label><span>高级光芒配色</span></label>
+          <div class="color-palette">
+            <button class="color-btn active" data-color="#FFEAA7" style="background: #FFEAA7;" title="香槟金"></button>
+            <button class="color-btn" data-color="#FFFFFF" style="background: #FFFFFF;" title="纯净白"></button>
+            <button class="color-btn" data-color="#FF7675" style="background: #FF7675;" title="樱花粉"></button>
+            <button class="color-btn" data-color="#55EFC4" style="background: #55EFC4;" title="极光绿"></button>
+            <button class="color-btn" data-color="#74B9FF" style="background: #74B9FF;" title="深空蓝"></button>
+            <button class="color-btn" data-color="#A29BFE" style="background: #A29BFE;" title="星芒紫"></button>
+          </div>
+        </div>
+
+        <button id="mobile-send-btn" class="btn-primary btn-large">🚀 发射到舞台大屏幕</button>
+      </div>
+
+      <div class="quick-tags">
+        <span class="tag-title">✨ 快捷金句与祝福推荐：</span>
+        <div class="tags-list">
+          <button class="tag-item">前程似锦，一路繁花！🌸</button>
+          <button class="tag-item">太优秀了！为壹出好戏剧团点赞👍</button>
+          <button class="tag-item">星光璀璨，未来可期！✨</button>
+          <button class="tag-item">台前幕后，感谢每一位伙伴👏</button>
+        </div>
+      </div>
+
+      <!-- 朋友圈打卡与社群分享激励区 -->
+      <div class="share-honor-card">
+        <div class="honor-badge-title">🏆 荣誉打卡官 · 留念互动</div>
+        <p class="honor-desc">分享你的祝福时刻，邀请身边的伙伴一起见证壹出好戏！</p>
+        <button id="share-btn" class="btn-share">
+          <span>✨ 复制朋友圈分享文案</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
