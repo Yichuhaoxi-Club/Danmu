@@ -3,11 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>壹出好戏剧团 · 荣耀盛典互动弹幕墙</title>
-  <link rel="stylesheet" href="./style.css">
-  <link rel="stylesheet" href="./mobile.css">
-  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mqtt/dist/mqtt.min.js"></script>
+  <title>壹出好戏剧团 · 舞台大屏互动墙</title>
+  <link rel="stylesheet" href="./style.css?v=20261128_3">
+  <link rel="stylesheet" href="./mobile.css?v=20261128_3">
 </head>
 <body>
   <!-- 1. 大屏幕端展示模式 -->
@@ -24,9 +22,10 @@
       <div class="stats">
         <span id="conn-count" class="badge badge-live">
           <span class="pulse-dot"></span>
-          <span>剧团通道就绪</span>
+          <span>正在连接互动通道...</span>
         </span>
         <span id="danmu-count" class="badge">💬 0 条精彩发声</span>
+        <button id="toggle-log-btn" class="btn-sm">📋 连接日志</button>
         <button id="toggle-qr-btn" class="btn-sm">二维码开关</button>
       </div>
     </header>
@@ -48,7 +47,7 @@
         <div id="qrcode" class="qrcode-wrapper"></div>
         <div class="qr-footer">
           <span id="room-tip">舞台直连 · 壹出好戏剧团</span>
-          <span class="scan-tip-sub">🟢 免安装 App · 手机扫码即刻互动</span>
+          <span id="scan-tip-sub" class="scan-tip-sub">🟢 免安装 App · 手机扫码即刻互动</span>
         </div>
       </section>
     </main>
@@ -85,7 +84,7 @@
         <div class="header-tag">✨ Interaction</div>
         <h2>壹出好戏剧团</h2>
         <p class="mobile-subtitle">舞台大屏互动墙</p>
-        <div class="channel-status">
+        <div class="channel-status" id="mobile-status-box" style="cursor: pointer;" title="点击查看实时连接日志">
           <span class="pulse-dot"></span>
           <span id="mobile-status">正在直连舞台通道...</span>
         </div>
@@ -137,13 +136,30 @@
       <div class="share-honor-card">
         <div class="honor-badge-title">🏆 荣誉打卡官 · 留念互动</div>
         <p class="honor-desc">分享你的祝福时刻，邀请身边的伙伴一起见证壹出好戏！</p>
-        <button id="share-btn" class="btn-share">
-          <span>✨ 复制朋友圈分享文案</span>
-        </button>
+        <div style="display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;">
+          <button id="share-btn" class="btn-share">
+            <span>✨ 复制朋友圈分享文案</span>
+          </button>
+          <button id="mobile-log-btn" class="btn-share" style="border-color: rgba(255,255,255,0.2); color: #ccc;">
+            <span>📋 连接诊断日志</span>
+          </button>
+        </div>
       </div>
     </div>
   </div>
 
-  <script src="./app.js"></script>
+  <!-- 内置可视化实时连接诊断面板（直接显示日志，无需找浏览器控制台） -->
+  <aside id="debug-panel" class="debug-panel">
+    <div class="debug-header">
+      <span>📡 实时连接与收发日志 (Live Log)</span>
+      <div class="debug-actions">
+        <button id="test-ping-btn" class="debug-mini-btn">发送测试弹幕</button>
+        <button id="close-log-btn" class="debug-mini-btn">关闭 ✕</button>
+      </div>
+    </div>
+    <div id="debug-logs" class="debug-logs"></div>
+  </aside>
+
+  <script src="./app.js?v=20261128_3"></script>
 </body>
 </html>
